@@ -3,149 +3,127 @@
 
 ## 1. Introduction
 
-Dans le cadre du projet de sécurisation du réseau LAN de Tunisie Télécom, plusieurs mécanismes de sécurité ont été étudiés et intégrés afin de renforcer la protection de l'infrastructure.
+Dans le cadre du projet de sécurisation du réseau LAN de Tunisie Télécom, plusieurs services et mécanismes ont été étudiés ou mis en place afin d'améliorer la sécurité et l'administration de l'infrastructure.
 
-Ces mécanismes reposent sur différentes technologies complémentaires permettant de contrôler les accès, de surveiller les communications et de faciliter l'administration des services réseau.
+Le projet a notamment porté sur :
+- La mise en place de la plateforme GLPI pour la gestion des services informatiques.
+- L'utilisation d'une machine virtuelle Debian 11 pour héberger GLPI.
+- L'étude de mécanismes complémentaires de sécurité, notamment l'IPS, le portail captif et l'authentification centralisée avec Active Directory et LDAP.
+- La séparation des services réseau à travers une architecture organisée en différentes zones.
 
-Les principaux services abordés dans ce projet sont :
+Il est important de distinguer les éléments effectivement réalisés des fonctionnalités envisagées comme évolutions de la solution.
 
-- Le système de prévention des intrusions (IPS).
-- Le portail captif avec authentification Active Directory.
-- L'intégration LDAP.
-- La plateforme GLPI hébergée dans une zone DMZ.
+## 2. Présentation de GLPI
 
-## 2. Système de prévention des intrusions (IPS)
+### 2.1. Définition
 
-### 2.1. Présentation
+GLPI (Gestionnaire Libre de Parc Informatique) est une solution open source de gestion des services informatiques (ITSM).
 
-Le système de prévention des intrusions (Intrusion Prevention System – IPS) constitue un mécanisme de sécurité permettant d'inspecter le trafic réseau afin d'identifier et de bloquer certaines activités malveillantes.
+Elle permet notamment de gérer les équipements informatiques, les demandes d'assistance, les incidents et les interventions techniques.
 
-Dans le cadre de ce projet, la fonctionnalité IPS de FortiGate contribue à renforcer la protection du réseau contre différentes menaces.
+### 2.2. Environnement de déploiement
 
-### 2.2. Objectifs
+Dans le cadre du projet, GLPI version 10 a été installé sur une machine virtuelle Debian 11.
 
-L'utilisation de l'IPS vise à :
+La plateforme a été intégrée à l'environnement réseau afin de faciliter la gestion et le suivi des services informatiques.
 
-- Détecter les activités réseau suspectes.
-- Identifier certains comportements associés aux attaques connues.
-- Bloquer les communications correspondant aux signatures de menaces configurées.
-- Renforcer la protection des ressources internes.
-- Compléter les mécanismes classiques de filtrage réseau.
+### 2.3. Interface de gestion
 
-### 2.3. Apport pour l'infrastructure
+L'interface GLPI permet d'accéder aux différentes fonctionnalités de gestion, notamment :
+- La consultation des tickets.
+- Le suivi des demandes et des incidents.
+- La gestion des équipements informatiques.
+- L'organisation des interventions.
 
-L'intégration de l'IPS permet d'ajouter une couche de protection supplémentaire au niveau du pare-feu, en complément des politiques de filtrage et du contrôle des communications.
+![Interface de gestion des tickets GLPI](../images/glpi-interface-ticket.png)
 
-## 3. Portail captif et authentification
+### 2.4. Apports de GLPI
 
-### 3.1. Présentation
+La mise en place de GLPI apporte plusieurs avantages :
+- Centralisation des demandes et des incidents informatiques.
+- Amélioration du suivi des interventions.
+- Organisation des activités du support informatique.
+- Facilitation de la gestion du parc informatique.
+- Amélioration de la traçabilité des opérations.
 
-Le portail captif est un mécanisme permettant de contrôler l'accès au réseau à travers une interface d'authentification.
+## 3. Présentation de la DMZ
 
-Dans ce projet, le portail captif a été associé à Active Directory afin d'utiliser les comptes utilisateurs du domaine pour l'authentification.
+### 3.1. Définition
 
-### 3.2. Fonctionnement général
+Une DMZ (Demilitarized Zone) est une zone réseau distincte permettant d'héberger certains services tout en limitant leur exposition au réseau interne.
 
-Le processus d'authentification repose sur les étapes suivantes :
+Elle constitue un mécanisme de séparation entre les services hébergés et les ressources internes de l'organisation.
 
-1. L'utilisateur tente d'accéder au réseau ou au service protégé.
-2. Il est redirigé vers le portail captif.
-3. Il saisit ses identifiants.
-4. Les informations d'authentification sont vérifiées à travers l'intégration avec Active Directory via LDAP.
-5. L'accès est accordé ou refusé selon le résultat de l'authentification et les règles configurées.
+### 3.2. Application dans le projet
 
-### 3.3. Avantages
+Dans l'architecture étudiée, le serveur GLPI est hébergé dans une machine virtuelle Debian 11 associée à une zone DMZ.
 
-- Centralisation de l'authentification.
-- Utilisation des comptes existants dans Active Directory.
-- Meilleur contrôle des accès utilisateurs.
-- Réduction de la gestion individuelle des comptes.
-- Renforcement de la traçabilité des accès.
+Cette organisation vise à :
+- Séparer le serveur des autres ressources du réseau LAN.
+- Faciliter le contrôle des communications.
+- Limiter l'exposition des ressources internes.
+- Préparer l'application de règles de filtrage spécifiques.
 
-## 4. Intégration Active Directory et LDAP
+## 4. Étude des mécanismes de sécurité complémentaires
 
-### 4.1. Présentation d'Active Directory
+Certains mécanismes ont été étudiés dans le cadre de l'évolution de l'architecture vers une solution de sécurité basée sur FortiGate.
 
-Active Directory (AD) est un service d'annuaire Microsoft permettant de centraliser la gestion des utilisateurs, des groupes et des ressources d'un domaine Windows.
+Ils représentent des possibilités d'amélioration et ne doivent pas être considérés comme des fonctionnalités effectivement déployées dans la maquette finale.
 
-Dans le cadre du projet, Windows Server 2019 a été utilisé pour mettre en place l'environnement Active Directory.
+### 4.1. Système de prévention des intrusions (IPS)
 
-### 4.2. Protocole LDAP
+Un système de prévention des intrusions (Intrusion Prevention System – IPS) permet d'inspecter le trafic réseau afin d'identifier certaines activités suspectes et de bloquer les communications correspondant à des menaces connues.
 
-LDAP (Lightweight Directory Access Protocol) est un protocole permettant d'interroger et de consulter les informations stockées dans un service d'annuaire.
+La fonctionnalité IPS de FortiGate représente une possibilité d'amélioration de la sécurité de l'infrastructure.
 
-Son intégration permet aux services compatibles de communiquer avec Active Directory pour vérifier les informations des utilisateurs et exploiter les groupes définis dans l'annuaire.
+Son intégration pourrait notamment permettre :
+- La détection de comportements réseau suspects.
+- L'identification de menaces à partir de signatures.
+- Le blocage de certains trafics malveillants.
+- Le renforcement des mécanismes de filtrage réseau.
 
-### 4.3. Intégration dans le projet
+### 4.2. Portail captif
 
-L'intégration AD/LDAP permet notamment :
+Un portail captif est un mécanisme permettant de contrôler l'accès à un réseau ou à un service à travers une interface d'authentification.
 
+Dans une future architecture basée sur FortiGate, ce mécanisme pourrait être utilisé pour :
+- Demander une authentification avant d'autoriser l'accès.
+- Contrôler les connexions des utilisateurs.
+- Appliquer des règles d'accès selon les profils.
+- Améliorer la traçabilité des connexions.
+
+### 4.3. Active Directory et LDAP
+
+Active Directory est un service d'annuaire Microsoft permettant de centraliser la gestion des utilisateurs, des groupes et des ressources d'un domaine Windows.
+
+LDAP (Lightweight Directory Access Protocol) est un protocole permettant d'interroger les informations stockées dans un service d'annuaire.
+
+L'utilisation conjointe d'Active Directory et de LDAP peut faciliter :
 - La centralisation des comptes utilisateurs.
-- L'authentification des utilisateurs du domaine.
-- L'exploitation des groupes Active Directory.
-- L'intégration avec le portail captif FortiGate.
-- La gestion simplifiée des accès aux services concernés.
+- La vérification des informations d'authentification.
+- L'exploitation des groupes utilisateurs.
+- L'intégration avec des services compatibles.
 
-## 5. Mise en place d'une zone DMZ
+Ces technologies constituent des pistes d'intégration pour renforcer la gestion centralisée des accès dans une architecture de sécurité plus avancée.
 
-### 5.1. Présentation
+## 5. Complémentarité des mécanismes
 
-Une DMZ (Demilitarized Zone) est une zone réseau distincte utilisée pour héberger des services nécessitant une séparation par rapport au réseau interne.
+Les différents composants étudiés répondent à des besoins complémentaires :
 
-Dans ce projet, la DMZ accueille le serveur GLPI afin de séparer ce service des autres ressources du réseau LAN.
+| Composant | Fonction principale | Statut dans le projet |
+|---|---|---|
+| GLPI | Gestion des services informatiques et des incidents | Installé et intégré |
+| Debian 11 | Système d'exploitation hébergeant GLPI | Utilisé |
+| DMZ | Séparation logique des services | Zone prévue dans l'architecture étudiée |
+| FortiGate IPS | Détection et prévention des intrusions | Étudié comme évolution |
+| Portail captif | Contrôle de l'accès des utilisateurs | Étudié comme évolution |
+| Active Directory | Gestion centralisée des utilisateurs | Environnement étudié |
+| LDAP | Protocole d'accès à l'annuaire | Mécanisme d'intégration étudié |
 
-### 5.2. Objectifs
+## 6. Conclusion
 
-La mise en place de cette zone vise à :
+La mise en place de GLPI sur une machine virtuelle Debian 11 a permis d'ajouter une solution de gestion des services informatiques à l'environnement étudié.
 
-- Isoler les services hébergés de l'infrastructure interne.
-- Contrôler les communications entre les différentes zones.
-- Limiter l'exposition directe des ressources internes.
-- Faciliter l'application de politiques de filtrage spécifiques.
+Parallèlement, l'étude de mécanismes complémentaires tels que l'IPS, le portail captif et l'intégration avec Active Directory et LDAP a permis d'identifier plusieurs possibilités d'évolution de l'architecture.
 
-## 6. Déploiement de GLPI
-
-### 6.1. Présentation
-
-GLPI est une solution open source de gestion des services informatiques (ITSM) permettant notamment de gérer les équipements, les demandes d'assistance et les incidents informatiques.
-
-Dans le cadre du projet, GLPI version 10 a été installé sur une machine virtuelle Debian 11 hébergée dans la DMZ.
-
-### 6.2. Intégration LDAP
-
-L'intégration LDAP permet de connecter GLPI à Active Directory afin de faciliter l'importation et la gestion des utilisateurs du domaine.
-
-Cette intégration contribue à centraliser les informations utilisateurs et à simplifier l'administration de la plateforme.
-
-### 6.3. Apports de GLPI
-
-L'utilisation de GLPI permet notamment de :
-
-- Centraliser les informations relatives au parc informatique.
-- Organiser la gestion des incidents et des demandes.
-- Faciliter le suivi des interventions informatiques.
-- Améliorer la gestion des ressources IT.
-- Exploiter les comptes utilisateurs issus d'Active Directory.
-
-## 7. Complémentarité des mécanismes de sécurité
-
-Les différents services intégrés remplissent des fonctions complémentaires :
-
-| Mécanisme | Fonction principale |
-|---|---|
-| FortiGate IPS | Détection et prévention des intrusions |
-| Portail captif | Contrôle de l'accès au réseau |
-| Active Directory | Gestion centralisée des utilisateurs |
-| LDAP | Communication avec le service d'annuaire |
-| DMZ | Isolation des services |
-| GLPI | Gestion des services informatiques |
-
-L'association de ces mécanismes permet de renforcer la sécurité globale de l'infrastructure et d'améliorer l'administration des ressources informatiques.
-
-## 8. Conclusion
-
-L'intégration des différents services de sécurité permet de compléter l'architecture réseau conçue dans le cadre de ce projet.
-
-La combinaison de FortiGate, de l'IPS, du portail captif, d'Active Directory, de LDAP et de GLPI contribue à améliorer le contrôle des accès, la protection des ressources et la gestion de l'infrastructure informatique.
-
-Ces composants constituent des éléments importants de la solution globale de sécurisation du réseau LAN.
+Ces éléments contribuent à définir une approche globale visant à améliorer progressivement la sécurité, le contrôle des accès et l'administration de l'infrastructure LAN.
