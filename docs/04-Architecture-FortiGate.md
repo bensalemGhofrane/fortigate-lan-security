@@ -1,41 +1,43 @@
 
-# 04 – Architecture de la solution FortiGate
+# 04 – Étude de l'architecture de la solution FortiGate
 
 ## 1. Introduction
 
-Dans le cadre du projet de sécurisation du réseau LAN de Tunisie Télécom, une solution basée sur les pare-feu FortiGate a été conçue afin de renforcer la protection de l'infrastructure réseau.
+Dans le cadre du projet de sécurisation du réseau LAN de Tunisie Telecom, l'étude d'une solution basée sur les pare-feu FortiGate a été envisagée afin de renforcer la protection de l'infrastructure réseau.
 
-L'architecture repose sur deux machines virtuelles FortiGate configurées en haute disponibilité (High Availability – HA), selon le mode Active-Passive.
+FortiGate est une solution de sécurité développée par Fortinet. Elle permet notamment de contrôler les communications réseau, de filtrer les flux et de renforcer la protection des infrastructures informatiques.
 
-Cette approche permet de garantir la continuité du service de sécurité en cas de défaillance du pare-feu principal.
+Dans ce projet, son intégration constitue une perspective d'évolution de l'architecture LAN conçue et simulée.
 
-## 2. Présentation de la solution
+## 2. Présentation de la solution FortiGate
 
-La solution mise en place repose sur les composants suivants :
+La solution étudiée repose sur l'utilisation de pare-feu FortiGate virtualisés.
+
+L'architecture envisagée comprend les éléments suivants :
 
 - Deux instances FortiGate-VM64-KVM.
-- Une configuration en cluster HA Active-Passive.
+- Une architecture de haute disponibilité (High Availability – HA).
+- Un fonctionnement en mode Active-Passive.
 - Des interfaces dédiées aux connexions WAN et LAN.
-- Des interfaces dédiées à la synchronisation du cluster.
+- Des interfaces réservées à la synchronisation du cluster.
 - Des sous-interfaces VLAN pour la gestion des différents réseaux.
-- Une adresse IP virtuelle de gestion du cluster.
 
-L'objectif est de centraliser le contrôle des flux réseau et de renforcer la sécurité des communications entre les différents segments du LAN.
+L'objectif est de disposer d'un point central de contrôle des communications entre les différents segments du réseau.
 
-## 3. Architecture générale
+## 3. Architecture générale envisagée
 
-L'architecture FortiGate est organisée autour de deux pare-feu virtuels :
+L'architecture proposée repose sur deux pare-feu virtuels ayant des rôles complémentaires :
 
-- **FortiGate principal :** assure le traitement des flux réseau en fonctionnement normal.
-- **FortiGate secondaire :** reste en attente et prend automatiquement le relais en cas de défaillance du nœud principal.
+- **FortiGate principal (Active) :** assure le traitement des communications réseau et l'application des politiques de sécurité.
+- **FortiGate secondaire (Passive) :** reste en attente afin de prendre le relais en cas de défaillance du nœud principal.
 
-Les deux équipements fonctionnent comme un cluster logique afin d'assurer la continuité des services de sécurité.
+Cette architecture permettrait d'améliorer la disponibilité des services de sécurité et de limiter les interruptions en cas de panne.
 
-## 4. Configuration des interfaces réseau
+## 4. Organisation des interfaces réseau
 
-Les interfaces réseau ont été organisées selon leurs fonctions respectives.
+Dans l'architecture étudiée, les interfaces réseau sont organisées selon les fonctions suivantes :
 
-| Interface | Fonction |
+| Interface | Fonction envisagée |
 |---|---|
 | Port1 | Connexion WAN |
 | Port2 | Connexion LAN |
@@ -43,83 +45,84 @@ Les interfaces réseau ont été organisées selon leurs fonctions respectives.
 | Port5 | Synchronisation HA |
 | Port6 | Synchronisation HA |
 
-Les interfaces Port2 et Port3 permettent notamment de transporter les communications associées aux différents VLAN.
+Les interfaces LAN permettraient de transporter les communications associées aux différents VLAN.
 
-Les interfaces Port5 et Port6 sont réservées aux échanges nécessaires au fonctionnement du cluster HA.
+Les interfaces dédiées à la synchronisation seraient utilisées pour les échanges nécessaires au fonctionnement du cluster HA.
 
-## 5. Haute disponibilité (HA)
+## 5. Étude du mécanisme de haute disponibilité
 
 ### 5.1. Principe Active-Passive
 
-Le mode Active-Passive permet de disposer de deux pare-feu ayant des rôles complémentaires.
+Le mode Active-Passive repose sur deux pare-feu ayant des rôles distincts.
 
-En fonctionnement normal, le nœud principal traite les communications réseau et applique les politiques de sécurité.
+En fonctionnement normal, le nœud principal traite les communications réseau, tandis que le nœud secondaire reste en attente.
 
-Le nœud secondaire surveille l'état du cluster et maintient la synchronisation nécessaire pour assurer une reprise du service en cas de défaillance.
+Cette organisation permettrait d'assurer une continuité des services de sécurité en cas de défaillance du nœud actif.
 
 ### 5.2. Synchronisation du cluster
 
-La synchronisation entre les deux instances permet de maintenir une configuration cohérente au sein du cluster.
+Dans une architecture HA, les deux équipements doivent maintenir une configuration cohérente.
 
-Elle concerne notamment les paramètres de configuration et les informations nécessaires au fonctionnement du cluster.
+La synchronisation permet notamment de partager les paramètres nécessaires au fonctionnement du cluster et à la reprise du service.
 
 ### 5.3. Basculement automatique (Failover)
 
-En cas de défaillance du nœud actif, le mécanisme de haute disponibilité permet au nœud secondaire de prendre le relais.
+En cas de défaillance du nœud actif, le mécanisme de Failover permettrait au nœud secondaire de prendre le relais.
 
-Ce mécanisme réduit les interruptions de service et améliore la disponibilité de l'infrastructure de sécurité.
+Ce mécanisme contribuerait à réduire les interruptions et à améliorer la disponibilité de l'infrastructure de sécurité.
 
-## 6. Adresse IP virtuelle de gestion
+## 6. Adresse IP de gestion envisagée
 
-Une adresse IP virtuelle a été définie pour faciliter l'administration du cluster.
+L'architecture étudiée prévoit une adresse IP de gestion :
 
-**Adresse IP virtuelle :** `192.168.22.145`
+**Adresse IP :** `192.168.22.145`
 
-Cette adresse constitue un point d'accès logique pour la gestion de l'environnement FortiGate.
+Cette adresse figure dans les éléments de conception de la solution et représente un point d'accès administratif envisagé pour l'environnement FortiGate.
 
-Elle permet de simplifier l'accès administratif indépendamment du nœud actif du cluster.
+Son utilisation effective dépendrait de la configuration et du déploiement de la solution.
 
 ## 7. Intégration dans l'architecture LAN
 
-Les pare-feu FortiGate s'intègrent dans l'architecture LAN segmentée précédemment présentée.
+L'intégration future de FortiGate dans l'infrastructure LAN permettrait de renforcer le contrôle des communications entre les différents segments réseau.
 
-Ils participent au contrôle des communications entre les différents segments réseau et à l'application des politiques de sécurité.
+Les principales fonctionnalités envisagées sont :
 
-Leur intégration permet notamment :
-
-- Le contrôle des flux réseau.
-- La gestion des communications entre les VLAN.
-- La mise en œuvre de politiques de filtrage.
+- Le filtrage des flux réseau.
+- Le contrôle des communications entre les VLAN.
+- La mise en place de politiques de sécurité.
 - La protection des ressources internes.
-- La centralisation des mécanismes de sécurité.
+- La centralisation de la gestion des règles de sécurité.
 
-## 8. Environnement de virtualisation
+Cette intégration viendrait compléter les mécanismes de segmentation et de sécurisation déjà étudiés au niveau des commutateurs.
 
-La solution a été développée et testée dans un environnement virtualisé.
+## 8. Environnement technique envisagé
 
-Les principales technologies utilisées sont :
+L'étude de cette solution s'inscrit dans un environnement de conception et de simulation réseau.
+
+Les technologies associées à l'architecture étudiée comprennent :
 
 - **FortiGate-VM64-KVM :** solution de pare-feu virtualisée.
-- **GNS3 :** première plateforme utilisée pour la simulation réseau.
-- **VMware Workstation :** environnement de virtualisation des machines.
-- **EVE-NG :** environnement utilisé pour la mise en place et les tests de l'architecture réseau.
+- **GNS3 :** plateforme de simulation réseau utilisée dans le projet.
+- **VMware Workstation :** environnement de virtualisation.
+- **EVE-NG :** environnement de simulation réseau utilisé dans le cadre du travail.
 
-Cette approche permet de concevoir, configurer et tester l'infrastructure avant son éventuel déploiement dans un environnement réel.
+Ces outils permettent de concevoir et de préparer l'intégration de nouvelles solutions de sécurité dans une infrastructure réseau.
 
-## 9. Apports de l'architecture
+## 9. Apports attendus de la solution
 
-L'intégration de deux pare-feu FortiGate en haute disponibilité apporte plusieurs avantages :
+L'intégration de FortiGate pourrait apporter plusieurs améliorations à l'infrastructure :
 
-- Amélioration de la disponibilité des services de sécurité.
-- Réduction des risques d'interruption liés à une panne matérielle ou logicielle.
-- Centralisation du contrôle des communications.
-- Meilleure gestion des flux entre les différents VLAN.
-- Renforcement de la protection de l'infrastructure LAN.
+- Renforcement du contrôle des communications réseau.
+- Filtrage des flux entre les différents segments.
+- Protection complémentaire des ressources internes.
+- Centralisation des politiques de sécurité.
+- Amélioration de la disponibilité grâce à une architecture HA.
+- Préparation de l'infrastructure à l'intégration de fonctionnalités de sécurité avancées.
 
 ## 10. Conclusion
 
-L'architecture FortiGate constitue l'élément central de la solution de sécurisation du réseau LAN.
+L'étude de l'architecture FortiGate représente une perspective d'évolution importante pour le projet de sécurisation du réseau LAN de Tunisie Telecom.
 
-Le déploiement de deux instances virtuelles en mode Active-Passive permet d'améliorer la disponibilité des services de sécurité tout en assurant un contrôle centralisé des communications réseau.
+L'utilisation de deux instances virtuelles en mode Active-Passive constituerait une solution permettant de renforcer la disponibilité et le contrôle des communications réseau.
 
-Cette architecture constitue la base des mécanismes de filtrage, de prévention des intrusions et de contrôle d'accès présentés dans les prochaines parties du projet.
+Cette proposition pourrait être intégrée ultérieurement afin de compléter les mécanismes de segmentation, de routage et de sécurisation mis en place dans l'infrastructure LAN.
