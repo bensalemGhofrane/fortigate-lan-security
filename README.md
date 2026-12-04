@@ -157,3 +157,25 @@ Projet de fin d'études réalisé dans le cadre de la licence.
 <p align="center">
   <strong>Network Security • Infrastructure Protection • FortiGate</strong>
 </p>
+
+
+## 📸 Aperçu du projet
+
+### 1. Architecture réseau globale
+![Architecture réseau globale](images/architecture-reseau-globale.png)
+
+### 2. Segmentation VLAN
+![Segmentation VLAN](images/segmentation-vlan.png)
+
+### 3. Topologie des équipements réseau
+![Topologie des switches](images/topologie-switches.png)
+
+### 4. Haute disponibilité HSRP
+![Architecture HSRP](images/ha-hsrp-switches.png)
+
+### 5. Interface FortiGate
+![Interface FortiGate - Journaux](images/fortigate-interface-journaux.png)
+
+### 6. Interface GLPI
+![Interface GLPI - Gestion des tickets](images/glpi-interface-ticket.png)
+
