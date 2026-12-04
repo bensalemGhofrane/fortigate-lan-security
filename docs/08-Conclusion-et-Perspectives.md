@@ -3,28 +3,28 @@
 
 ## 1. Introduction
 
-Le projet intitulé « Étude et conception d'une solution FortiGate pour la sécurisation d'un réseau LAN » a pour objectif de concevoir une architecture réseau sécurisée, organisée et résiliente, répondant aux besoins de protection d'une infrastructure informatique d'entreprise.
+Le projet intitulé « Étude et conception d'une solution FortiGate pour la sécurisation d'un réseau LAN » a pour objectif d'étudier et de concevoir une architecture réseau sécurisée, organisée et résiliente, répondant aux besoins d'une infrastructure informatique d'entreprise.
 
-La solution proposée repose sur la segmentation du réseau, l'intégration de pare-feu FortiGate en haute disponibilité et la mise en place de différents mécanismes complémentaires de sécurité.
+Les travaux réalisés reposent principalement sur la segmentation du réseau, la configuration des commutateurs, la mise en place de mécanismes de redondance et le déploiement d'une plateforme de gestion des services informatiques.
+
+L'étude de la solution FortiGate constitue également une perspective d'évolution permettant de renforcer davantage la sécurité de l'infrastructure.
 
 ## 2. Bilan du projet
 
-Ce projet a permis d'étudier et de concevoir une architecture de sécurisation du réseau LAN reposant sur plusieurs composants complémentaires.
+Ce projet a permis de concevoir et de mettre en place une architecture réseau organisée autour de plusieurs composants complémentaires.
 
 Les principaux travaux réalisés concernent :
 
 - La conception d'une architecture réseau segmentée en sept VLAN.
 - La définition d'un plan d'adressage IP adapté aux différents départements.
-- La configuration de commutateurs de niveau 3.
-- La conception d'une architecture FortiGate en haute disponibilité Active-Passive.
-- La définition de politiques de communication et de filtrage.
-- L'intégration d'Active Directory et du protocole LDAP.
-- La mise en place d'un portail captif.
-- Le déploiement de GLPI dans une zone DMZ.
-- L'intégration du mécanisme de prévention des intrusions (IPS).
-- La réalisation de tests de connectivité et de validation.
+- La configuration de commutateurs de niveau 2 et de niveau 3.
+- La mise en place du routage inter-VLAN avec OSPF.
+- L'intégration des mécanismes de redondance HSRP, STP et EtherChannel.
+- L'application de mesures de durcissement des équipements réseau.
+- Le déploiement de GLPI 10 sur une machine virtuelle Debian 11.
+- L'étude d'une architecture de sécurité basée sur FortiGate.
 
-Ces différents éléments contribuent à renforcer la sécurité et la disponibilité de l'infrastructure réseau.
+Ces réalisations ont permis de structurer le réseau, d'améliorer sa disponibilité et de renforcer le contrôle des communications entre les différents segments.
 
 ## 3. Compétences techniques développées
 
@@ -32,82 +32,104 @@ La réalisation de ce projet a permis de mobiliser et de développer plusieurs c
 
 ### 3.1. Réseaux informatiques
 
-- Conception et segmentation d'une infrastructure LAN.
-- Configuration des VLAN.
+- Conception et organisation d'une infrastructure LAN.
+- Segmentation logique avec les VLAN.
+- Configuration des commutateurs de niveau 2 et 3.
 - Routage inter-VLAN.
-- Configuration des commutateurs Layer 3.
-- Gestion de la redondance réseau.
-- Compréhension des mécanismes STP, HSRP, OSPF et Port-Channel.
+- Configuration du protocole OSPF.
+- Mise en place de HSRP pour la redondance des passerelles.
+- Utilisation de STP et EtherChannel.
+- Élaboration d'un plan d'adressage IP.
 
 ### 3.2. Cybersécurité
 
-- Configuration et administration de pare-feu FortiGate.
-- Conception d'une architecture HA.
-- Définition de politiques de sécurité.
-- Contrôle des communications réseau.
-- Prévention des intrusions.
+- Étude des architectures de sécurisation des réseaux LAN.
+- Compréhension du fonctionnement des pare-feu FortiGate.
+- Étude des mécanismes de haute disponibilité Active-Passive.
+- Définition de règles de communication entre les VLAN.
 - Isolation des segments sensibles.
+- Application de mesures de durcissement des équipements réseau.
+- Étude des mécanismes complémentaires tels que l'IPS et le contrôle d'accès.
 
 ### 3.3. Administration systèmes
 
-- Administration de Windows Server 2019.
-- Gestion des utilisateurs et des groupes Active Directory.
-- Intégration LDAP.
-- Déploiement et administration d'un serveur Debian 11.
-- Installation et configuration de GLPI 10.
+- Utilisation de systèmes Windows Server et Debian.
+- Installation et administration d'une machine virtuelle Debian 11.
+- Déploiement de GLPI 10.
+- Gestion des services informatiques à travers une plateforme ITSM.
+- Découverte des mécanismes d'intégration avec les services d'annuaire.
 
 ### 3.4. Virtualisation et simulation
 
 - Utilisation de VMware Workstation.
-- Simulation réseau avec GNS3.
-- Mise en place d'environnements avec EVE-NG.
+- Simulation et conception d'architectures réseau.
+- Utilisation de GNS3 et EVE-NG.
 - Déploiement et configuration de machines virtuelles.
+- Tests et validation dans un environnement virtualisé.
 
 ## 4. Difficultés rencontrées
 
 La réalisation du projet a nécessité plusieurs phases de conception, de configuration et de vérification.
 
-Les principaux défis techniques concernent :
+Les principaux défis rencontrés concernent :
 
-- La coordination entre les différents segments VLAN.
-- La gestion des communications entre les équipements réseau.
-- La configuration et la synchronisation du cluster FortiGate.
-- L'intégration des services Active Directory et LDAP.
-- La configuration des communications entre les différentes zones réseau.
-- La validation du fonctionnement global de l'architecture virtualisée.
+- La conception d'une architecture adaptée aux besoins des différents départements.
+- La définition des règles de communication entre les VLAN.
+- La configuration du routage inter-VLAN.
+- La compréhension et la mise en place des mécanismes de redondance.
+- La coordination des différents protocoles réseau.
+- Le déploiement et l'intégration de GLPI dans l'environnement virtualisé.
+- La vérification de la cohérence globale de l'architecture.
 
-La résolution de ces difficultés a permis d'approfondir la compréhension des interactions entre les équipements réseau, les systèmes d'exploitation et les mécanismes de sécurité.
+La résolution de ces difficultés a permis d'approfondir la compréhension des interactions entre les équipements réseau, les systèmes d'exploitation et les mécanismes de sécurisation.
 
 ## 5. Perspectives d'amélioration
 
-Plusieurs évolutions peuvent être envisagées afin de compléter et d'améliorer la solution proposée.
+Plusieurs évolutions peuvent être envisagées afin de compléter l'architecture réalisée et de renforcer davantage la sécurité de l'infrastructure.
 
-### 5.1. Renforcement de la supervision
+### 5.1. Intégration d'une solution FortiGate
+
+L'intégration de pare-feu FortiGate permettrait de centraliser le contrôle des communications entre les différentes zones réseau.
+
+Cette évolution pourrait inclure :
+- La mise en place de politiques de filtrage avancées.
+- L'intégration d'un cluster en haute disponibilité Active-Passive.
+- L'activation de mécanismes de prévention des intrusions (IPS).
+- La mise en place d'un portail captif.
+- L'intégration avec Active Directory et LDAP.
+
+### 5.2. Renforcement de la supervision
 
 L'intégration d'une solution centralisée de supervision permettrait d'améliorer la visibilité sur l'état de l'infrastructure et de détecter plus rapidement les anomalies.
 
-### 5.2. Centralisation des journaux
+Des outils tels que Zabbix ou Grafana pourraient être utilisés pour suivre les performances des équipements et surveiller les services réseau.
+
+### 5.3. Centralisation des journaux
 
 La mise en place d'une plateforme de centralisation et d'analyse des journaux permettrait de faciliter la détection des événements suspects et l'investigation des incidents de sécurité.
 
-### 5.3. Automatisation des configurations
+Une solution SIEM pourrait notamment permettre de centraliser les événements provenant des équipements réseau et des serveurs.
+
+### 5.4. Automatisation des configurations
 
 L'utilisation d'outils d'automatisation tels qu'Ansible pourrait faciliter la gestion des configurations réseau et réduire les interventions manuelles.
 
-### 5.4. Renforcement des mécanismes de contrôle d'accès
+Cette approche permettrait également d'améliorer la cohérence et la reproductibilité des configurations.
 
-L'intégration de mécanismes complémentaires de contrôle d'accès au réseau, comme le Network Access Control (NAC), pourrait permettre une gestion plus fine des connexions des équipements.
+### 5.5. Renforcement du contrôle d'accès
 
-### 5.5. Amélioration de la détection des menaces
+L'intégration d'une solution Network Access Control (NAC) pourrait permettre d'améliorer le contrôle des équipements qui se connectent au réseau.
 
-L'intégration d'une plateforme SIEM permettrait de centraliser les événements de sécurité, de corréler les alertes et d'améliorer les capacités de détection et de réponse aux incidents.
+Cette évolution offrirait une gestion plus fine des autorisations et contribuerait à limiter les accès non autorisés.
 
 ## 6. Conclusion générale
 
-Ce projet a constitué une expérience importante dans le domaine de la sécurisation des infrastructures réseau.
+Ce projet a constitué une expérience importante dans le domaine de la conception et de la sécurisation des infrastructures réseau.
 
-La conception d'une architecture segmentée, associée à des pare-feu FortiGate en haute disponibilité et à différents mécanismes de sécurité, permet de proposer une approche structurée pour renforcer la protection d'un réseau LAN.
+La mise en place d'une architecture segmentée, associée aux mécanismes de routage, de redondance et de durcissement des équipements, a permis de construire une infrastructure LAN mieux organisée et plus résiliente.
 
-Au-delà des aspects techniques, ce travail a permis de consolider les connaissances en administration réseau, cybersécurité, systèmes et virtualisation.
+Le déploiement de GLPI a également permis d'intégrer un outil de gestion des services informatiques à l'environnement étudié.
 
-Il constitue également une base solide pour envisager des évolutions futures vers des infrastructures plus automatisées, supervisées et résilientes.
+Enfin, l'étude de la solution FortiGate a permis d'identifier des possibilités d'évolution vers une architecture de sécurité plus avancée, intégrant notamment le filtrage centralisé, la haute disponibilité et la prévention des intrusions.
+
+Au-delà des aspects techniques, ce travail a permis de consolider les compétences en administration réseau, cybersécurité, systèmes et virtualisation, tout en constituant une base pour de futurs projets dans le domaine de la sécurité des infrastructures informatiques.
