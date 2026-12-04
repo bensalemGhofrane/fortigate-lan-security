@@ -3,23 +3,23 @@
 
 ## 1. Introduction
 
-Après la conception et la mise en place de l'architecture réseau et de la solution de sécurité FortiGate, une phase de validation est nécessaire afin de vérifier le bon fonctionnement des différents composants.
+Après la conception et la mise en place de l'architecture réseau, une phase de validation a été réalisée afin de vérifier le fonctionnement des différents composants de l'infrastructure.
 
-Cette étape consiste à réaliser plusieurs tests permettant d'évaluer la connectivité réseau, l'isolation des VLAN, la disponibilité du cluster FortiGate et le fonctionnement des services intégrés.
+Cette étape permet de contrôler la connectivité réseau, le fonctionnement de la segmentation VLAN, le routage inter-VLAN ainsi que les mécanismes de redondance et les services mis en place.
 
-Les tests sont réalisés dans un environnement virtualisé afin de valider les mécanismes configurés et d'identifier les éventuelles anomalies.
+Les tests ont été effectués dans un environnement virtualisé afin de vérifier la cohérence de l'architecture et le respect des objectifs du projet.
 
 ## 2. Objectifs des tests
 
 La phase de validation vise à :
 
-- Vérifier la connectivité entre les différents segments réseau.
-- Contrôler l'application des règles de communication inter-VLAN.
-- Vérifier l'isolation des départements Finance et Ressources humaines.
-- Valider le fonctionnement du cluster FortiGate en haute disponibilité.
-- Tester l'intégration Active Directory / LDAP.
-- Vérifier l'accessibilité des services hébergés dans la DMZ.
-- Évaluer le fonctionnement des mécanismes de sécurité.
+- Vérifier la connectivité entre les équipements réseau.
+- Contrôler l'accessibilité des passerelles de chaque VLAN.
+- Vérifier le fonctionnement du routage inter-VLAN.
+- Contrôler les règles de communication entre les départements.
+- Vérifier l'isolation des VLAN Finance et RH.
+- Valider les mécanismes de redondance des commutateurs.
+- Vérifier le fonctionnement de la plateforme GLPI.
 
 ## 3. Tests de connectivité réseau
 
@@ -37,15 +37,15 @@ Les équipements doivent pouvoir communiquer avec la passerelle correspondant à
 
 Des tests de connectivité sont réalisés entre des équipements appartenant à différents VLAN.
 
-L'objectif est de vérifier que les communications autorisées fonctionnent conformément à la politique réseau définie.
+L'objectif est de vérifier le fonctionnement du routage inter-VLAN assuré par les commutateurs de niveau 3.
 
 **Résultat attendu :**
 
-Les communications autorisées doivent être fonctionnelles, tandis que les communications interdites doivent être bloquées.
+Les communications autorisées doivent fonctionner conformément à la politique réseau définie.
 
-## 4. Tests d'isolation des VLAN
+## 4. Tests de segmentation et d'isolation des VLAN
 
-Une attention particulière est accordée à l'isolation des départements Finance et Ressources humaines.
+Une attention particulière est accordée à la séparation des différents départements et à l'isolation des VLAN Finance et Ressources humaines.
 
 | Test | Source | Destination | Résultat attendu |
 |---|---|---|---|
@@ -56,92 +56,100 @@ Une attention particulière est accordée à l'isolation des départements Finan
 | Test 5 | VLAN 20 | VLAN 30 | Selon la politique configurée |
 | Test 6 | VLAN 60 | VLAN 70 | Selon la politique configurée |
 
-Ces tests permettent de vérifier la cohérence entre la segmentation logique du réseau et les règles de sécurité appliquées.
+Ces vérifications permettent de contrôler l'application des règles de communication et de confirmer la séparation logique des réseaux.
 
-## 5. Tests de haute disponibilité FortiGate
+## 5. Tests des mécanismes de redondance
 
-### 5.1. Vérification de l'état du cluster
+### 5.1. Vérification de la redondance des commutateurs
 
-Une vérification de l'état du cluster HA est effectuée afin de confirmer le fonctionnement des deux instances FortiGate.
-
-Les éléments observés comprennent :
-
-- L'identification du nœud principal.
-- L'identification du nœud secondaire.
-- L'état de synchronisation du cluster.
-- La disponibilité des interfaces dédiées au heartbeat.
-
-### 5.2. Vérification du mécanisme de basculement
-
-Le mécanisme de basculement (Failover) est évalué afin de vérifier la capacité du nœud secondaire à prendre le relais en cas d'indisponibilité du nœud principal.
-
-**Résultat attendu :**
-
-Le nœud secondaire doit pouvoir devenir actif lorsque le nœud principal est déclaré indisponible, conformément à la configuration HA.
-
-## 6. Tests d'authentification Active Directory / LDAP
-
-Les tests d'authentification permettent de vérifier l'intégration entre les services FortiGate, Active Directory et LDAP.
+L'architecture repose sur deux commutateurs de niveau 3, ADMIN et ADJOINT, afin d'améliorer la disponibilité du réseau.
 
 Les vérifications portent notamment sur :
+- L'état des commutateurs.
+- Le fonctionnement du mécanisme HSRP.
+- L'état des liens redondants.
+- Le fonctionnement du protocole STP.
+- La disponibilité des chemins de communication.
 
-- La communication avec le serveur Active Directory.
-- La disponibilité du service LDAP.
-- La reconnaissance des comptes utilisateurs.
-- L'authentification à travers le portail captif.
-- L'importation des utilisateurs dans GLPI.
+### 5.2. Vérification du fonctionnement de HSRP
+
+HSRP (Hot Standby Router Protocol) permet de mettre en place une passerelle virtuelle partagée entre plusieurs équipements.
+
+Ce mécanisme permet d'assurer la continuité de la passerelle en cas d'indisponibilité du commutateur actif.
 
 **Résultat attendu :**
 
-Les utilisateurs disposant d'identifiants valides doivent pouvoir s'authentifier sur les services concernés, selon les autorisations configurées.
+La passerelle virtuelle doit rester disponible grâce au mécanisme de redondance configuré.
 
-## 7. Tests des services hébergés dans la DMZ
+### 5.3. Vérification de STP et EtherChannel
 
-La validation de la DMZ consiste à vérifier l'accessibilité du serveur GLPI et le fonctionnement de ses services.
+Les mécanismes STP et EtherChannel contribuent à améliorer la disponibilité et la stabilité des liaisons réseau.
 
-Les tests portent sur :
+Les vérifications portent sur :
+- La prévention des boucles de niveau 2 grâce à STP.
+- L'état des liens regroupés dans EtherChannel.
+- La disponibilité des connexions entre les commutateurs.
 
-- L'accessibilité du serveur Debian 11.
+## 6. Tests de la plateforme GLPI
+
+La plateforme GLPI installée sur Debian 11 a également fait l'objet de vérifications.
+
+Les tests portent notamment sur :
+- L'accessibilité du serveur Debian.
 - L'accès à l'interface web GLPI.
-- La disponibilité de la plateforme GLPI 10.
-- La communication avec Active Directory via LDAP.
-- Le respect des règles de communication entre la DMZ et les autres zones réseau.
+- Le fonctionnement de la plateforme GLPI 10.
+- L'accès aux fonctionnalités de gestion des tickets.
+- La consultation et le suivi des demandes informatiques.
 
 **Résultat attendu :**
 
-Le service GLPI doit être accessible depuis les zones autorisées et les communications doivent respecter les politiques de sécurité définies.
+La plateforme GLPI doit être accessible et permettre l'utilisation des fonctionnalités de gestion des services informatiques.
 
-## 8. Validation des mécanismes de sécurité
+![Interface de gestion des tickets GLPI](../images/glpi-interface-ticket.png)
 
-Les mécanismes de sécurité intégrés sont également vérifiés afin de s'assurer de leur disponibilité et de leur cohérence avec l'architecture.
+## 7. Vérification du durcissement des équipements
 
-| Mécanisme | Élément vérifié |
-|---|---|
-| VLAN | Séparation logique des réseaux |
-| Routage inter-VLAN | Connectivité entre les segments autorisés |
-| FortiGate HA | Disponibilité et synchronisation du cluster |
-| IPS | Fonctionnement du mécanisme de prévention des intrusions |
-| Portail captif | Authentification des utilisateurs |
-| LDAP | Communication avec Active Directory |
-| DMZ | Isolation du serveur GLPI |
+Des mesures de sécurisation ont été prises en compte dans la configuration des équipements réseau.
 
-## 9. Synthèse des tests
+Les vérifications concernent notamment :
+- L'application des mesures de durcissement retenues.
+- La limitation des protocoles et services inutiles.
+- La sécurisation de l'administration des équipements.
+- La vérification des configurations des commutateurs.
+- La cohérence des paramètres réseau.
 
-Les différents tests permettent d'évaluer le comportement de la solution sur plusieurs aspects :
+## 8. Synthèse des tests
 
-- La connectivité et l'organisation logique du réseau.
-- Le respect des politiques de communication.
-- L'isolation des départements sensibles.
-- La disponibilité des équipements de sécurité.
-- Le fonctionnement des services d'authentification.
-- L'accessibilité contrôlée des services hébergés dans la DMZ.
+| Élément vérifié | Objectif | Résultat attendu |
+|---|---|---|
+| Passerelles VLAN | Vérifier la connectivité locale | Passerelles accessibles |
+| Routage inter-VLAN | Vérifier les communications entre VLAN | Communications conformes aux règles |
+| Segmentation VLAN | Séparer les départements | Séparation logique fonctionnelle |
+| Isolation Finance/RH | Empêcher les communications entre VLAN 40 et 50 | Communication bloquée |
+| HSRP | Assurer la redondance de la passerelle | Passerelle virtuelle disponible |
+| STP | Prévenir les boucles réseau | Topologie stable |
+| EtherChannel | Regrouper plusieurs liens physiques | Liens opérationnels |
+| GLPI | Vérifier le service de gestion informatique | Interface accessible |
+| Durcissement | Renforcer la sécurité des équipements | Configuration conforme aux mesures retenues |
 
-Les résultats détaillés et les captures d'écran associées peuvent être ajoutés afin de documenter les vérifications réalisées.
+## 9. Perspectives de validation
+
+L'intégration future d'une solution FortiGate matérielle ou virtuelle permettrait d'étendre les possibilités de validation.
+
+Des tests complémentaires pourraient alors porter sur :
+- Le fonctionnement du cluster FortiGate en haute disponibilité.
+- L'application des politiques de filtrage.
+- La détection et la prévention des intrusions avec IPS.
+- L'authentification des utilisateurs via un portail captif.
+- L'intégration avec Active Directory et LDAP.
+- Le contrôle des communications entre les différentes zones réseau.
+
+Ces tests constituent des perspectives d'évolution et ne font pas partie des validations réalisées dans la maquette présentée.
 
 ## 10. Conclusion
 
-La phase de tests et de validation constitue une étape indispensable dans la réalisation du projet.
+La phase de tests et de validation permet de vérifier la cohérence de l'architecture réseau conçue et le fonctionnement des mécanismes effectivement mis en place.
 
-Elle permet de vérifier la cohérence de l'architecture conçue et le fonctionnement des différents mécanismes de sécurité intégrés.
+Les vérifications portent principalement sur la connectivité, la segmentation VLAN, le routage inter-VLAN, la redondance des commutateurs, le durcissement des équipements et le fonctionnement de GLPI.
 
-L'ensemble de ces vérifications contribue à évaluer la pertinence de la solution FortiGate pour la sécurisation du réseau LAN et à identifier les éventuelles améliorations à apporter.
+Les résultats obtenus permettent d'évaluer la solution réalisée et de mettre en évidence les possibilités d'évolution vers une architecture intégrant une solution FortiGate.
