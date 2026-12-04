@@ -1,95 +1,120 @@
+
 # 02 – Architecture réseau
 
 ## 1. Présentation de l'architecture
 
-Ce projet porte sur la conception d'une infrastructure réseau LAN sécurisée et hautement disponible pour Tunisie Telecom.
+Le projet porte sur l'étude et la conception d'une infrastructure réseau LAN pour Tunisie Telecom, avec pour objectif d'améliorer son organisation, sa disponibilité et sa sécurité.
 
-L'architecture proposée repose sur l'utilisation de commutateurs de niveau 2 (Layer 2) et de niveau 3 (Layer 3), la segmentation du réseau en VLAN, le routage inter-VLAN ainsi que plusieurs mécanismes de redondance.
+L'architecture repose sur une infrastructure composée de commutateurs de niveau 2 (Layer 2) et de niveau 3 (Layer 3). Elle intègre plusieurs mécanismes permettant d'assurer la segmentation du réseau, le routage entre les différents VLAN et la redondance des équipements.
 
-La topologie a été conçue et simulée afin de représenter l'infrastructure réseau cible.
+La topologie a été conçue et simulée afin de représenter une infrastructure réseau organisée autour des différents services de l'entreprise.
+
+### Architecture globale
+
+![Architecture réseau globale](../images/architecture-reseau-globale.png)
 
 ## 2. Segmentation du réseau
 
-La segmentation du réseau est réalisée à l'aide des réseaux locaux virtuels (VLAN – Virtual Local Area Network).
+La segmentation logique du réseau est réalisée à l'aide des VLAN (Virtual Local Area Network).
 
-Cette segmentation permet de :
+Chaque VLAN correspond à un service ou à un groupe d'utilisateurs de l'entreprise.
 
-- Organiser le réseau selon les différents services de l'entreprise.
-- Séparer les flux de communication.
-- Limiter les communications inutiles entre les segments réseau.
-- Renforcer la sécurité interne de l'infrastructure.
-- Faciliter l'administration du réseau.
+Cette organisation permet de :
 
-## 3. Configuration et sécurisation des commutateurs Layer 2
+- Séparer logiquement les différents services.
+- Organiser les communications au sein du réseau.
+- Réduire les domaines de diffusion (Broadcast Domains).
+- Faciliter l'administration de l'infrastructure.
+- Préparer la mise en place de politiques de sécurité adaptées.
 
-Les commutateurs de niveau 2 assurent la connectivité au sein des différents segments du réseau.
+Les différents VLAN et leurs caractéristiques sont présentés dans le fichier dédié à la segmentation réseau.
 
-Les principales configurations et mesures de sécurisation comprennent :
+## 3. Configuration des commutateurs Layer 2
 
-- Création et attribution des VLAN.
+Les commutateurs de niveau 2 assurent la connectivité des équipements au sein des différents segments du réseau.
+
+Les principales configurations réalisées comprennent :
+
+- Création et attribution des VLAN aux ports concernés.
+- Configuration des liens d'accès et des liens trunk.
 - Désactivation des ports inutilisés.
-- Désactivation du VLAN 1 par défaut.
-- Activation de la journalisation (Logging).
 - Sécurisation des accès console et VTY.
 - Chiffrement des mots de passe.
-- Mise en place de mécanismes de sécurisation des ports (Port Security).
+- Activation de la journalisation (Logging).
+- Mise en place de mécanismes de protection des ports (Port Security).
+- Désactivation des protocoles VTP et CDP dans le cadre du durcissement des équipements.
 
-Ces mesures contribuent à réduire les risques d'accès non autorisés et à renforcer la protection des équipements réseau.
+Ces configurations contribuent à améliorer la sécurité de la couche d'accès et à limiter les risques liés aux accès non autorisés.
 
 ## 4. Configuration des commutateurs Layer 3
 
-Les commutateurs de niveau 3 assurent les fonctions de routage et participent à la haute disponibilité de l'infrastructure.
+Les commutateurs de niveau 3 assurent le routage entre les différents VLAN et participent à la disponibilité de l'infrastructure.
 
-Les principales configurations étudiées comprennent :
+Les principales configurations comprennent :
 
-- Activation du routage inter-VLAN.
-- Configuration des routes par défaut.
-- Mise en place du protocole OSPF pour le routage dynamique.
-- Configuration du protocole HSRP pour la redondance des passerelles.
-- Mise en place du protocole STP pour prévenir les boucles réseau.
+- Activation du routage IP.
+- Configuration des interfaces VLAN (SVI).
+- Mise en place du routage inter-VLAN.
+- Configuration du routage dynamique avec OSPF.
+- Mise en place de HSRP pour la redondance des passerelles.
+- Configuration de STP pour prévenir les boucles réseau.
 - Configuration d'EtherChannel pour l'agrégation des liens.
-- Duplication des commutateurs afin d'améliorer la disponibilité.
-- Désactivation des protocoles VTP et CDP.
 
-## 5. Mécanismes de haute disponibilité et de redondance
+Ces mécanismes permettent d'assurer la communication entre les différents segments et d'améliorer la résilience de l'architecture.
 
-Afin d'améliorer la disponibilité du réseau, l'architecture intègre plusieurs mécanismes complémentaires.
+## 5. Mécanismes de redondance et de disponibilité
+
+Plusieurs mécanismes ont été étudiés et configurés afin d'améliorer la continuité des communications au sein du réseau.
 
 ### 5.1. HSRP (Hot Standby Router Protocol)
 
-HSRP permet d'assurer la redondance de la passerelle par défaut en utilisant une adresse IP virtuelle partagée entre plusieurs commutateurs de niveau 3.
+HSRP est un protocole de redondance de premier saut permettant à plusieurs équipements de partager une passerelle virtuelle.
 
-Ce mécanisme permet de maintenir la continuité de la connectivité en cas d'indisponibilité du commutateur principal.
+Un commutateur assure le rôle principal (Active), tandis qu'un autre reste en attente (Standby).
+
+En cas d'indisponibilité de l'équipement principal, le commutateur secondaire peut prendre le relais afin de maintenir la disponibilité de la passerelle.
 
 ### 5.2. STP (Spanning Tree Protocol)
 
-Le protocole STP permet d'éviter les boucles de commutation dans une topologie comportant des liens redondants.
+STP est un protocole de couche 2 qui permet d'éviter les boucles réseau dans les topologies comportant des liens redondants.
 
-Il contribue à garantir la stabilité du réseau et à prévenir les problèmes liés à la circulation répétitive des trames.
+Il identifie les chemins à conserver et bloque les chemins redondants lorsque cela est nécessaire pour garantir une topologie sans boucle.
 
 ### 5.3. EtherChannel
 
 EtherChannel permet de regrouper plusieurs liens physiques en un seul lien logique.
 
-Cette technologie améliore la capacité de transmission et assure une meilleure tolérance aux pannes de liens.
+Cette technologie permet :
+
+- D'augmenter la capacité de transmission.
+- De répartir le trafic entre plusieurs liens.
+- D'améliorer la tolérance aux défaillances d'un lien physique.
 
 ### 5.4. OSPF (Open Shortest Path First)
 
-OSPF est un protocole de routage dynamique permettant aux équipements réseau d'échanger des informations de routage et de déterminer les meilleurs chemins de communication.
+OSPF est un protocole de routage dynamique permettant aux équipements de partager leurs informations de routage.
+
+Il calcule les meilleurs chemins disponibles pour acheminer les paquets entre les différents réseaux.
 
 ## 6. Durcissement des équipements réseau
 
-Des mesures supplémentaires de sécurisation ont été intégrées afin de limiter la surface d'exposition des équipements :
+Le durcissement (Hardening) consiste à appliquer des mesures de configuration visant à réduire les risques liés à l'exploitation des équipements réseau.
 
-- Désactivation des services et ports inutilisés.
+Les mesures appliquées dans le cadre du projet comprennent notamment :
+
+- Désactivation des ports inutilisés.
 - Sécurisation des accès d'administration.
-- Désactivation de VTP et CDP.
 - Chiffrement des mots de passe.
 - Activation de la journalisation des événements.
-- Mise en place de mécanismes de protection des ports.
+- Désactivation de VTP et CDP.
+- Mise en place de Port Security.
+
+Ces mesures contribuent à réduire la surface d'exposition des équipements et à renforcer la sécurité de l'infrastructure LAN.
 
 ## 7. Conclusion
 
-L'architecture réseau conçue repose sur une combinaison de segmentation, de routage, de redondance et de mesures de durcissement des équipements.
+L'architecture conçue repose sur une combinaison de segmentation VLAN, de routage inter-VLAN, de routage dynamique et de mécanismes de redondance.
 
-L'ensemble de ces mécanismes vise à améliorer la sécurité, la disponibilité et la fiabilité de l'infrastructure LAN de Tunisie Telecom.
+L'utilisation de technologies telles que OSPF, HSRP, STP et EtherChannel permet de proposer une infrastructure mieux organisée, plus disponible et plus facile à administrer.
+
+Les configurations et les mécanismes étudiés constituent une base pour l'amélioration de la sécurité et de la fiabilité du réseau local.
