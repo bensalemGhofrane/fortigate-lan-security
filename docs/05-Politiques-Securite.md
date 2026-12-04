@@ -3,116 +3,135 @@
 
 ## 1. Introduction
 
-La mise en place de politiques de sécurité constitue une étape essentielle dans la protection de l'infrastructure LAN.
+La mise en place de mesures de sécurité constitue une étape essentielle dans la protection d'une infrastructure LAN.
 
-Après la segmentation du réseau en plusieurs VLAN et l'intégration des pare-feu FortiGate, il est nécessaire de définir des règles permettant de contrôler les communications entre les différents segments.
+Dans le cadre de ce projet, plusieurs mécanismes ont été étudiés et configurés afin d'organiser les communications entre les différents segments du réseau et de limiter les accès non nécessaires.
 
-L'objectif est de garantir que chaque département accède uniquement aux ressources nécessaires, tout en assurant la disponibilité des services et la protection des données sensibles.
+La segmentation VLAN, associée aux configurations de sécurisation des commutateurs, constitue la première couche de protection de l'infrastructure.
+
+L'intégration d'une solution professionnelle telle que FortiGate représente une perspective d'évolution permettant de renforcer davantage le contrôle des communications.
 
 ## 2. Objectifs des politiques de sécurité
 
-Les politiques de sécurité définies dans le cadre du projet visent à :
+Les mesures de sécurité définies dans le cadre du projet visent à :
 
-- Contrôler les communications entre les différents VLAN.
-- Limiter les accès non autorisés.
-- Protéger les départements manipulant des informations sensibles.
-- Autoriser les communications nécessaires au fonctionnement de l'entreprise.
-- Renforcer la sécurité globale du réseau LAN.
-- Centraliser le contrôle des flux à travers les mécanismes de sécurité FortiGate.
+- Organiser les communications entre les différents VLAN.
+- Limiter les communications non nécessaires.
+- Isoler les départements manipulant des informations sensibles.
+- Renforcer la sécurité des équipements réseau.
+- Réduire les risques d'accès non autorisés.
+- Préparer l'intégration de mécanismes de filtrage complémentaires.
 
 ## 3. Politique de communication entre les VLAN
 
-La politique de communication repose sur les besoins fonctionnels des différents départements.
+Une politique de communication a été définie en fonction des besoins des différents départements.
 
-Les règles principales sont présentées dans le tableau suivant :
+Les principales règles sont les suivantes :
 
 | Source | Destination | Politique |
 |---|---|---|
 | VLAN 10 – Direction / IT | Tous les VLAN | Autorisé |
-| VLAN 20 – ROC | Autres VLAN | Autorisé selon les besoins |
-| VLAN 30 – Commerce | Autres VLAN | Autorisé selon les besoins |
+| VLAN 20 – ROC | Autres VLAN | Autorisé selon la politique définie |
+| VLAN 30 – Commerce | Autres VLAN | Autorisé selon la politique définie |
 | VLAN 40 – Finance | VLAN 50 – RH | Bloqué |
 | VLAN 50 – RH | VLAN 40 – Finance | Bloqué |
-| VLAN 60 – CSC | Autres VLAN | Autorisé selon les besoins |
-| VLAN 70 – Services / ROC | Autres VLAN | Autorisé selon les besoins |
+| VLAN 60 – CSC | Autres VLAN | Autorisé selon la politique définie |
+| VLAN 70 – Services / ROC | Autres VLAN | Autorisé selon la politique définie |
 
-Cette politique permet de maintenir les communications nécessaires tout en assurant l'isolation entre les départements Finance et Ressources humaines.
+Cette organisation permet de maintenir les communications nécessaires au fonctionnement de l'infrastructure tout en séparant les départements Finance et Ressources humaines.
 
 ## 4. Isolation des départements sensibles
 
 ### 4.1. Département Finance
 
-Le VLAN 40 est dédié au département Finance.
+Le VLAN 40 est réservé au département Finance.
 
-Compte tenu de la sensibilité des informations financières, ses communications avec le VLAN des Ressources humaines sont interdites.
+En raison de la sensibilité des informations traitées, les communications entre ce VLAN et le VLAN des Ressources humaines sont interdites conformément à la politique réseau définie.
 
 ### 4.2. Département Ressources humaines
 
 Le VLAN 50 est dédié au département des Ressources humaines.
 
-L'isolation entre les VLAN 40 et 50 permet de limiter les échanges directs entre ces deux départements et de renforcer la confidentialité des données.
+Son isolation vis-à-vis du VLAN Finance permet de limiter les échanges directs entre les deux départements.
 
-### 4.3. Objectif de l'isolation
+### 4.3. Objectifs de l'isolation
 
-Cette séparation contribue à :
+Cette séparation logique contribue à :
 
-- Réduire les accès non nécessaires.
-- Limiter l'exposition des données sensibles.
-- Réduire les risques de propagation d'incidents entre les segments concernés.
+- Limiter les communications non nécessaires.
+- Réduire l'exposition des données sensibles.
+- Séparer les environnements des différents départements.
 - Renforcer la confidentialité des informations internes.
 
-## 5. Rôle des pare-feu FortiGate
+## 5. Sécurisation des équipements réseau
 
-Les pare-feu FortiGate constituent un élément central de la stratégie de sécurité.
+Plusieurs mesures de durcissement ont été intégrées aux configurations des commutateurs.
 
-Ils permettent notamment de mettre en œuvre différents mécanismes :
+Elles comprennent notamment :
 
-- Filtrage du trafic réseau.
-- Contrôle des communications.
-- Application de politiques de sécurité.
-- Prévention des intrusions (IPS).
-- Gestion des accès aux ressources réseau.
-- Surveillance des événements de sécurité.
+- La désactivation des ports inutilisés.
+- La sécurisation des accès console et VTY.
+- Le chiffrement des mots de passe.
+- L'activation de la journalisation (Logging).
+- La désactivation des protocoles VTP et CDP.
+- La mise en place de mécanismes de protection des ports (Port Security).
 
-Ces mécanismes contribuent à renforcer la protection des communications et des ressources internes.
+Ces mesures permettent de réduire les risques liés à l'utilisation non autorisée des équipements réseau.
 
-## 6. Authentification et contrôle d'accès
+## 6. Perspectives d'amélioration avec FortiGate
 
-Le projet intègre également un mécanisme d'authentification basé sur Active Directory (AD) et LDAP.
+L'intégration future d'un pare-feu FortiGate permettrait de renforcer le contrôle des communications au sein de l'infrastructure.
 
-Cette intégration permet d'utiliser les comptes utilisateurs du domaine pour gérer l'accès aux services concernés.
+Les fonctionnalités envisagées comprennent :
 
-Le portail captif constitue un mécanisme complémentaire permettant de contrôler l'accès au réseau selon les modalités d'authentification définies.
+- Le filtrage des flux réseau.
+- La création de politiques de sécurité centralisées.
+- Le contrôle des communications entre les VLAN.
+- La prévention des intrusions (IPS).
+- L'inspection du trafic réseau.
+- La journalisation et l'analyse des événements de sécurité.
 
-L'utilisation d'Active Directory facilite ainsi la centralisation de la gestion des utilisateurs.
+Ces fonctionnalités constitueraient une couche de protection complémentaire aux mécanismes déjà configurés sur les commutateurs.
 
-## 7. Journalisation et surveillance
+## 7. Authentification et contrôle d'accès : perspectives
 
-La surveillance des événements constitue un élément important de la politique de sécurité.
+La centralisation de l'authentification représente une autre possibilité d'amélioration de l'infrastructure.
 
-Les mécanismes de journalisation permettent notamment de :
+L'utilisation d'Active Directory (AD) et du protocole LDAP pourrait permettre de centraliser la gestion des comptes utilisateurs et de faciliter leur authentification auprès des services compatibles.
 
-- Suivre les événements liés aux communications réseau.
-- Identifier les tentatives d'accès non autorisées.
-- Analyser les événements détectés par les mécanismes de sécurité.
-- Faciliter le diagnostic des incidents.
-- Améliorer la visibilité sur l'activité du réseau.
+Un portail captif pourrait également être envisagé afin de contrôler l'accès au réseau selon les règles d'authentification définies.
 
-## 8. Apports des politiques de sécurité
+Ces mécanismes sont présentés comme des possibilités d'évolution et non comme des fonctionnalités dont le déploiement est confirmé dans le cadre du projet.
 
-La définition de ces politiques apporte plusieurs bénéfices :
+## 8. Journalisation et surveillance
 
-- Meilleur contrôle des communications inter-VLAN.
-- Protection renforcée des départements sensibles.
-- Centralisation de la gestion des accès.
-- Réduction de la surface d'exposition du réseau.
-- Amélioration de la visibilité sur les événements de sécurité.
-- Renforcement de la confidentialité et de l'intégrité des données.
+La journalisation constitue un élément important de l'administration et de la sécurisation d'une infrastructure réseau.
 
-## 9. Conclusion
+Les mécanismes de Logging configurés sur les équipements permettent de conserver des informations sur les événements et de faciliter les opérations de diagnostic.
 
-Les politiques de sécurité définies dans ce projet permettent d'encadrer les communications entre les différents segments du réseau LAN.
+Une évolution vers une solution centralisée de supervision et d'analyse des événements permettrait notamment de :
 
-L'association de la segmentation VLAN, des mécanismes de filtrage FortiGate et de l'authentification basée sur Active Directory constitue une approche complémentaire pour renforcer la sécurité de l'infrastructure.
+- Regrouper les journaux provenant des équipements.
+- Faciliter l'identification des anomalies.
+- Améliorer le suivi de l'activité réseau.
+- Accélérer l'analyse des incidents.
+- Renforcer la visibilité sur l'infrastructure.
 
-Ces mécanismes contribuent à construire une architecture réseau mieux contrôlée, plus organisée et plus résiliente face aux risques de sécurité.
+## 9. Apports des mesures de sécurité
+
+Les mécanismes étudiés et configurés apportent plusieurs avantages :
+
+- Meilleure organisation des communications inter-VLAN.
+- Isolation logique des départements sensibles.
+- Renforcement de la sécurité des commutateurs.
+- Réduction des risques liés aux accès non autorisés.
+- Amélioration de l'administration de l'infrastructure.
+- Préparation à l'intégration de solutions de sécurité avancées.
+
+## 10. Conclusion
+
+La sécurisation du réseau LAN repose sur plusieurs mécanismes complémentaires, notamment la segmentation VLAN, l'isolation des départements sensibles et le durcissement des équipements réseau.
+
+Ces mesures constituent une première couche de protection de l'infrastructure.
+
+L'intégration future de solutions telles que FortiGate, associée à des mécanismes d'authentification centralisée et de surveillance, permettrait de renforcer davantage la sécurité et le contrôle des communications.
